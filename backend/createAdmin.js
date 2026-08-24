@@ -13,6 +13,7 @@ async function createAdmin() {
     email: "abc@gmail.com",
     password: "xyz123", 
     role: "admin"
+    
   });
 
   try {
