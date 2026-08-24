@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle ,   Hospital, Stethoscope } from 'lucide-react';
+import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle, Hospital, Stethoscope } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const Button = ({ children, variant = 'primary', className = '', ...props }) => (
@@ -87,12 +87,12 @@ export default function DoctorDashboard() {
   const [existingPrescriptions, setExistingPrescriptions] = useState([]);
   const [appointments, setAppointments] = useState([]);
   const navigate = useNavigate();
-// eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
 
     fetchDoctorProfile();
     fetchPatientsWithAppointments();
     fetchAppointments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -558,7 +558,7 @@ const response = await fetch(
             })
           });
           if (response.ok) {
-            const result = await response.json();
+            await response.json();
             alert(appointmentData.prescriptionId ? 'Medication updated successfully' : 'Medication prescribed successfully');
             setAppointmentData({
               ...appointmentData,

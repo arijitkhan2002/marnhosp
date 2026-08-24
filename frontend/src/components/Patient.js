@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle,  Hospital } from 'lucide-react';
+import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle,CalendarIcon, Hospital } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const Button = ({ children, variant = 'primary', className = '', ...props }) => (
@@ -84,13 +84,14 @@ export default function PatientDashboard() {
   const [careTeam, setCareTeam] = useState([]);
   const [prescriptions, setPrescriptions] = useState([]);
   const navigate = useNavigate();
-// eslint-disable-next-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     fetchPatientProfile();
     fetchDoctors();
     fetchAppointments();
     fetchCareTeam();
     fetchPrescriptions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchPatientProfile = async () => {
@@ -470,7 +471,7 @@ export default function PatientDashboard() {
           body: JSON.stringify(appointmentData)
         });
         if (response.ok) {
-          const result = await response.json();
+           await response.json();
           alert('Appointment booked successfully');
           setAppointmentData({
             doctorId: '',
