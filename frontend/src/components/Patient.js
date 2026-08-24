@@ -84,7 +84,7 @@ export default function PatientDashboard() {
   const [careTeam, setCareTeam] = useState([]);
   const [prescriptions, setPrescriptions] = useState([]);
   const navigate = useNavigate();
-
+// eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchPatientProfile();
     fetchDoctors();
