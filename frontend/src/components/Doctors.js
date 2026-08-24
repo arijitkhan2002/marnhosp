@@ -104,7 +104,7 @@ export default function DoctorDashboard() {
     if (!patientId) return;
     try {
       const token = localStorage.getItem('token');
-    const token = localStorage.getItem('token');
+    
 
 const response = await fetch(
   `https://marnhosp-2.onrender.com/api/doctor/prescriptions/${patientId}`,
