@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle, Hospital, Stethoscope } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle, Hospital, Stethoscope } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle, Hospital } from 'lucide-react';
 
 const Button = ({ children, variant = 'primary', className = '', ...props }) => (
   <button
@@ -87,12 +88,13 @@ export default function DoctorDashboard() {
   const [existingPrescriptions, setExistingPrescriptions] = useState([]);
   const [appointments, setAppointments] = useState([]);
   const navigate = useNavigate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
 
     fetchDoctorProfile();
     fetchPatientsWithAppointments();
     fetchAppointments();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, []);
 
   useEffect(() => {
