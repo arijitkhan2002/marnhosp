@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router-dom';
-import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle, Hospital, Stethoscope } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle, Hospital } from 'lucide-react';
+import { Calendar, Clock, FileText, User, Users, ChevronDown, Home, UserCircle,  Hospital, Stethoscope } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const Button = ({ children, variant = 'primary', className = '', ...props }) => (
   <button
@@ -88,13 +88,11 @@ export default function DoctorDashboard() {
   const [existingPrescriptions, setExistingPrescriptions] = useState([]);
   const [appointments, setAppointments] = useState([]);
   const navigate = useNavigate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
 
+  useEffect(() => {
     fetchDoctorProfile();
     fetchPatientsWithAppointments();
     fetchAppointments();
-    
   }, []);
 
   useEffect(() => {
@@ -107,16 +105,11 @@ export default function DoctorDashboard() {
     if (!patientId) return;
     try {
       const token = localStorage.getItem('token');
-    
-
-const response = await fetch(
-  `https://marnhosp-2.onrender.com/api/doctor/prescriptions/${patientId}`,
-  {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  }
-);
+      const response = await fetch(`${API_URL}/api/doctor/prescriptions/${patientId}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
       if (response.ok) {
         const prescriptions = await response.json();
         setExistingPrescriptions(prescriptions);
@@ -137,14 +130,11 @@ const response = await fetch(
         navigate('/login');
         return;
       }
-     const response = await fetch(
-  'https://marnhosp-2.onrender.com/api/doctor/profile',
-  {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  }
-);
+      const response = await fetch(`${API_URL}/api/doctor/profile`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
       if (response.ok) {
         const data = await response.json();
         setDoctorInfo(data);
@@ -164,7 +154,7 @@ const response = await fetch(
         navigate('/login');
         return;
       }
-      const response = await fetch('https://marnhosp-2.onrender.com/api/doctor/patients-with-appointments', {
+      const response = await fetch(`${API_URL}/api/doctor/patients-with-appointments`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -188,7 +178,7 @@ const response = await fetch(
         navigate('/login');
         return;
       }
-      const response = await fetch('https://marnhosp-2.onrender.com/api/doctor/appointments', {
+      const response = await fetch(`${API_URL}/api/doctor/appointments`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -354,7 +344,7 @@ const response = await fetch(
     const handleSave = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('https://marnhosp-2.onrender.com/api/doctor/profile', {
+        const response = await fetch(`${API_URL}/api/doctor/profile`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -483,7 +473,7 @@ const response = await fetch(
       if (!patientId || !date) return;
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`https://marnhosp-2.onrender.com/api/doctor/available-slots?patientId=${patientId}&date=${date}`, {
+        const response = await fetch(`${API_URL}/api/doctor/available-slots?patientId=${patientId}&date=${date}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -516,7 +506,7 @@ const response = await fetch(
       if (window.confirm('Are you sure you want to delete this prescription?')) {
         try {
           const token = localStorage.getItem('token');
-          const response = await fetch(`http://localhost:5000/api/doctor/prescriptions/${prescriptionId}`, {
+          const response = await fetch(`${API_URL}/api/doctor/prescriptions/${prescriptionId}`, {
             method: 'DELETE',
             headers: {
               'Authorization': `Bearer ${token}`
@@ -543,8 +533,8 @@ const response = await fetch(
         try {
           const token = localStorage.getItem('token');
           const url = appointmentData.prescriptionId
-            ? `https://marnhosp-2.onrender.com/api/doctor/prescriptions/${appointmentData.prescriptionId}`
-            : 'https://marnhosp-2.onrender.com/api/doctor/prescribe-medication';
+            ? `${API_URL}/api/doctor/prescriptions/${appointmentData.prescriptionId}`
+            : `${API_URL}/api/doctor/prescribe-medication`;
           const method = appointmentData.prescriptionId ? 'PUT' : 'POST';
           const response = await fetch(url, {
             method,
@@ -560,7 +550,7 @@ const response = await fetch(
             })
           });
           if (response.ok) {
-            await response.json();
+            const result = await response.json();
             alert(appointmentData.prescriptionId ? 'Medication updated successfully' : 'Medication prescribed successfully');
             setAppointmentData({
               ...appointmentData,
@@ -581,7 +571,7 @@ const response = await fetch(
       } else if (selectedAction === 'schedule-appointment') {
         try {
           const token = localStorage.getItem('token');
-          const response = await fetch('https://marnhosp-2.onrender.com/api/doctor/schedule-appointment', {
+          const response = await fetch(`${API_URL}/api/doctor/schedule-appointment`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',

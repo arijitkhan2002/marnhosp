@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -38,7 +39,7 @@ const SignUp = () => {
     e.preventDefault();
     if (validateForm()) {
       try {
-        const response = await fetch('https://marnhosp-2.onrender.com/api/signup', {
+        const response = await fetch(`${API_URL}/api/signup`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

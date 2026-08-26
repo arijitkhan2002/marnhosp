@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, FileText,  Users, ChevronDown, Home, UserCircle, Calendar, Eye, EyeOff, Hospital, Stethoscope, Activity, DollarSign, UserPlus, ShieldCheck } from 'lucide-react';
+import { Calendar,  FileText,  Users, ChevronDown, Home, UserCircle, Eye, EyeOff, Hospital, Stethoscope, Activity, DollarSign, UserPlus, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const Button = ({ children, variant = 'primary', className = '', ...props }) => (
   <button
@@ -95,7 +96,7 @@ export default function AdminDashboard() {
   const [patientOverview, setPatientOverview] = useState([]);
   const [hospitalCapacity] = useState(10000);
   const navigate = useNavigate();
-// eslint-disable-next-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     fetchAdminProfile();
     fetchTotalDoctors();
@@ -111,7 +112,7 @@ export default function AdminDashboard() {
         // Handle not authenticated case
         return;
       }
-      const response = await fetch('https://marnhosp-2.onrender.com/api/admin/profile',{
+      const response = await fetch(`${API_URL}/api/admin/total-doctors`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -135,7 +136,7 @@ export default function AdminDashboard() {
       if (!token) {
         return;
       }
-      const response = await fetch('https://marnhosp-2.onrender.com/api/admin/total-doctors', {
+      const response = await fetch(`${API_URL}/api/admin/total-doctors`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -157,7 +158,7 @@ export default function AdminDashboard() {
       if (!token) {
         return;
       }
-      const response = await fetch( 'https://marnhosp-2.onrender.com/api/admin/total-patients', {
+      const response = await fetch(`${API_URL}/api/admin/total-patients`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -179,7 +180,7 @@ export default function AdminDashboard() {
       if (!token) {
         return;
       }
-      const response = await fetch('https://marnhosp-2.onrender.com/api/admin/doctor-overview', {
+      const response = await fetch(`${API_URL}/api/admin/doctor-overview`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -201,7 +202,7 @@ export default function AdminDashboard() {
       if (!token) {
         return;
       }
-      const response = await fetch('https://marnhosp-2.onrender.com/api/admin/patient-overview', {
+      const response = await fetch(`${API_URL}/api/admin/patient-overview`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -380,7 +381,7 @@ export default function AdminDashboard() {
           navigate('/login');
           return;
         }
-        const response = await fetch('https://marnhosp-2.onrender.com/api/admin/profile', {
+        const response = await fetch(`${API_URL}/api/admin/profile`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -475,7 +476,7 @@ export default function AdminDashboard() {
           alert('You are not authenticated. Please log in.');
           return;
         }
-        const response = await fetch('https://marnhosp-2.onrender.com/api/admin/add-doctor', {
+        const response = await fetch(`${API_URL}/api/admin/add-doctor`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -599,7 +600,7 @@ export default function AdminDashboard() {
           alert('You are not authenticated. Please log in.');
           return;
         }
-        const response = await fetch('https://marnhosp-2.onrender.com/api/admin/add-admin', {
+        const response = await fetch(`${API_URL}/api/admin/add-admin`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
